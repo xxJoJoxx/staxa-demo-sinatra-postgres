@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Manager — Sinatra Demo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #f0f2f5; }
+    .container { max-width: 860px; margin: 0 auto; padding: 1.5rem; }
+    header { background: #16213e; color: #fff; padding: 1rem 0; margin-bottom: 2rem; }
+    header .container { display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.3rem; font-weight: 600; }
+    header a { color: #e2e8f0; text-decoration: none; font-size: 0.85rem; }
+    header a:hover { text-decoration: underline; }
+    h2 { margin-bottom: 1rem; font-size: 1.4rem; color: #16213e; }
+    a { color: #0f3460; }
+    .flash { padding: 0.75rem 1rem; margin-bottom: 1.5rem; border-radius: 6px; background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .errors { padding: 0.75rem 1rem; margin-bottom: 1.5rem; border-radius: 6px; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    .errors ul { margin-left: 1.2rem; }
+    .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.5rem; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #e9ecef; }
+    th { font-weight: 600; color: #495057; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td { font-size: 0.95rem; }
+    tr:last-child td { border-bottom: none; }
+    .actions a, .actions button { margin-right: 0.5rem; }
+    .btn { display: inline-block; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 500; cursor: pointer; border: none; transition: background 0.15s; }
+    .btn-primary { background: #0f3460; color: #fff; }
+    .btn-primary:hover { background: #1a4a8a; }
+    .btn-secondary { background: #6c757d; color: #fff; }
+    .btn-secondary:hover { background: #5a6268; }
+    .btn-danger { background: #dc3545; color: #fff; }
+    .btn-danger:hover { background: #c82333; }
+    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+    form.inline { display: inline; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 500; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    .form-group input, .form-group textarea { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #ced4da; border-radius: 6px; font-size: 0.95rem; font-family: inherit; }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #0f3460; box-shadow: 0 0 0 2px rgba(15,52,96,0.15); }
+    .detail-row { margin-bottom: 0.75rem; }
+    .detail-row .label { font-weight: 600; color: #495057; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .detail-row .value { font-size: 1rem; margin-top: 0.15rem; }
+    .button-group { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+    footer { text-align: center; padding: 2rem 0; font-size: 0.8rem; color: #868e96; }
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tr { margin-bottom: 1rem; border: 1px solid #e9ecef; border-radius: 6px; padding: 0.5rem; }
+      td { border: none; padding: 0.3rem 0.5rem; }
+      td::before { content: attr(data-label); font-weight: 600; display: block; font-size: 0.8rem; color: #495057; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Contact Manager</h1>
+      <a href="/">Home</a>
+    </div>
+  </header>
+  <div class="container">
+    <% if session[:flash] %>
+      <div class="flash"><%= session.delete(:flash) %></div>
+    <% end %>
+    <%= yield %>
+  </div>
+  <footer>Staxa Demo &mdash; Sinatra + PostgreSQL</footer>
+</body>
+</html>

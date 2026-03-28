@@ -1,0 +1,38 @@
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+  <h2>Contacts</h2>
+  <a href="/contacts/new" class="btn btn-primary">+ Add Contact</a>
+</div>
+
+<% if @contacts.empty? %>
+  <div class="card">
+    <p>No contacts yet. <a href="/contacts/new">Add your first contact</a>.</p>
+  </div>
+<% else %>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @contacts.each do |contact| %>
+          <tr>
+            <td data-label="Name"><a href="/contacts/<%= contact.id %>"><%= h(contact.name) %></a></td>
+            <td data-label="Email"><%= h(contact.email) %></td>
+            <td data-label="Phone"><%= h(contact.phone) %></td>
+            <td data-label="Actions" class="actions">
+              <a href="/contacts/<%= contact.id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
+              <form class="inline" method="post" action="/contacts/<%= contact.id %>/delete" onsubmit="return confirm('Delete this contact?');">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

@@ -1,0 +1,32 @@
+<h2><%= h(@contact.name) %></h2>
+
+<div class="card">
+  <div class="detail-row">
+    <div class="label">Email</div>
+    <div class="value"><%= h(@contact.email) %></div>
+  </div>
+  <div class="detail-row">
+    <div class="label">Phone</div>
+    <div class="value"><%= @contact.phone && !@contact.phone.empty? ? h(@contact.phone) : '—' %></div>
+  </div>
+  <div class="detail-row">
+    <div class="label">Notes</div>
+    <div class="value"><%= @contact.notes && !@contact.notes.empty? ? h(@contact.notes) : '—' %></div>
+  </div>
+  <div class="detail-row">
+    <div class="label">Created</div>
+    <div class="value"><%= @contact.created_at&.strftime('%B %d, %Y at %H:%M') %></div>
+  </div>
+  <div class="detail-row">
+    <div class="label">Updated</div>
+    <div class="value"><%= @contact.updated_at&.strftime('%B %d, %Y at %H:%M') %></div>
+  </div>
+
+  <div class="button-group">
+    <a href="/contacts/<%= @contact.id %>/edit" class="btn btn-primary">Edit</a>
+    <form class="inline" method="post" action="/contacts/<%= @contact.id %>/delete" onsubmit="return confirm('Delete this contact?');">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+    <a href="/" class="btn btn-secondary">Back to List</a>
+  </div>
+</div>

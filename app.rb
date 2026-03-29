@@ -14,7 +14,7 @@ class ContactManagerApp < Sinatra::Base
   enable :sessions
 
   # Allow requests from any host (Staxa generates dynamic *.tenants.dev.staxa.dev hostnames)
-  set :protection, except: [:host_authorization]
+  set :host_authorization, { permitted_hosts: [] }
 
   helpers do
     def h(text)

@@ -13,6 +13,9 @@ class ContactManagerApp < Sinatra::Base
   enable :method_override
   enable :sessions
 
+  # Allow requests from any host (Staxa generates dynamic *.tenants.dev.staxa.dev hostnames)
+  set :protection, except: [:host_authorization]
+
   helpers do
     def h(text)
       Rack::Utils.escape_html(text.to_s)
